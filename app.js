@@ -12,8 +12,32 @@
     calendar: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>',
     refresh: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.6"/><path d="M20 4v7h-7"/></svg>',
     check: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
-    arrowRight: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>'
+    arrowRight: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
+    sun: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>',
+    moon: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.5A8.5 8.5 0 0 1 9.5 3.8a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>'
   };
+
+  function getTheme() {
+    return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  }
+
+  function applyTheme(theme, persist = false) {
+    const next = theme === "dark" ? "dark" : "light";
+    state.theme = next;
+    document.documentElement.dataset.theme = next;
+    if (persist) {
+      try {
+        window.localStorage.setItem("erp-theme", next);
+      } catch {
+        // ignore storage errors
+      }
+    }
+  }
+
+  function toggleTheme() {
+    applyTheme(state.theme === "dark" ? "light" : "dark", true);
+    render();
+  }
 
   const state = {
     config: null,
@@ -22,7 +46,8 @@
     searchQuery: "",
     lastSync: "기본 틀 대기 중",
     syncing: false,
-    checked: {}
+    checked: {},
+    theme: getTheme()
   };
 
   function esc(value) {
@@ -148,6 +173,9 @@
       )
       .join("");
 
+    const isDark = state.theme === "dark";
+    const themeLabel = isDark ? "라이트 모드로 전환" : "다크 모드로 전환";
+
     return `
       <aside class="sidebar" aria-label="주 메뉴">
         <div class="sb-brand">
@@ -156,6 +184,9 @@
             <div class="sb-company">${esc(company.name)}</div>
             <div class="sb-sub">${esc(company.subtitle)}</div>
           </div>
+          <button type="button" class="theme-toggle" data-action="toggle-theme" aria-label="${themeLabel}" title="${themeLabel}">
+            ${icon(isDark ? "sun" : "moon")}
+          </button>
         </div>
 
         <button type="button" class="sb-search-bar" data-action="open-search" aria-label="통합 검색 열기">
@@ -360,13 +391,13 @@
                 ${icon(item.icon)}
                 <span style="flex:1; min-width:0;">
                   <strong style="display:block; font-size:13.5px;">${esc(item.label)}</strong>
-                  <span style="display:block; font-size:12px; color:#737373;">${esc(item.sub)}</span>
+                  <span style="display:block; font-size:12px; color:var(--ink-48);">${esc(item.sub)}</span>
                 </span>
                 <span class="chip">${esc(item.status)}</span>
               </button>`
           )
           .join("")
-      : `<div style="padding: 20px 12px; text-align:center; color:#737373; font-size:13px;">일치하는 메뉴가 없습니다.</div>`;
+      : `<div style="padding: 20px 12px; text-align:center; color:var(--ink-48); font-size:13px;">일치하는 메뉴가 없습니다.</div>`;
 
     return `
       <div class="modal-backdrop" data-action="close-search" role="dialog" aria-modal="true" aria-label="통합 검색">
@@ -453,7 +484,16 @@
           closeSearch();
         } else if (action === "refresh") {
           refreshStatus();
+        } else if (action === "toggle-theme") {
+          toggleTheme();
         }
+      }
+    });
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === "erp-theme" && (event.newValue === "dark" || event.newValue === "light")) {
+        applyTheme(event.newValue, false);
+        render();
       }
     });
 

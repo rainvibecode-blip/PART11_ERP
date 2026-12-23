@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>(주)온누리푸드 · 업무 통합 ERP</title>
   <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        var sp = new URLSearchParams(window.location.search).get("theme");
+        var saved = window.localStorage.getItem("erp-theme");
+        var t = (sp === "dark" || sp === "light") ? sp : (saved === "dark" || saved === "light") ? saved : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (_e) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
 </head>
 <body>
   <div id="app" class="app-shell"></div>
