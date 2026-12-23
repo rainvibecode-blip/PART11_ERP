@@ -1,0 +1,139 @@
+{
+  "company": {
+    "name": "(주)온누리푸드",
+    "subtitle": "업무 통합 ERP",
+    "logoMark": "온",
+    "owner": "김서연 대리 · 마케팅팀",
+    "notice": "(주)온누리푸드 교육용 가상 데이터",
+    "lastSync": "기본 틀 대기 중"
+  },
+  "groups": [
+    {
+      "id": "comms",
+      "title": "소통·기록",
+      "items": ["mail", "meetings"]
+    },
+    {
+      "id": "studio",
+      "title": "콘텐츠 제작",
+      "items": ["image", "motion"]
+    },
+    {
+      "id": "growth",
+      "title": "성과·마케팅",
+      "items": ["analytics", "sns"]
+    }
+  ],
+  "modules": [
+    {
+      "id": "mail",
+      "label": "메일",
+      "shortLabel": "메일",
+      "source": "mail-agent",
+      "icon": "mail",
+      "connected": false,
+      "description": "메일 에이전트의 수신 목록·미답장 건수·답장 초안을 이 탭에 연결합니다."
+    },
+    {
+      "id": "meetings",
+      "label": "회의록 위키",
+      "shortLabel": "회의록",
+      "source": "meeting-agent",
+      "icon": "users",
+      "connected": false,
+      "description": "회의록 에이전트의 결정 사항·미결 안건·담당자 할 일을 이 탭에 연결합니다."
+    },
+    {
+      "id": "image",
+      "label": "이미지 스튜디오",
+      "shortLabel": "이미지",
+      "source": "Part2_Image",
+      "icon": "image",
+      "connected": false,
+      "description": "이미지 제작 대시보드의 생성 결과와 승인 상태를 이 탭에 연결합니다."
+    },
+    {
+      "id": "motion",
+      "label": "모션 스튜디오",
+      "shortLabel": "모션",
+      "source": "Studio_001",
+      "icon": "play",
+      "connected": false,
+      "description": "모션 영상 작업실의 장면 목록과 렌더 상태를 이 탭에 연결합니다."
+    },
+    {
+      "id": "analytics",
+      "label": "데이터 분석",
+      "shortLabel": "분석",
+      "source": "ECharts 4영역",
+      "icon": "chart",
+      "connected": false,
+      "description": "매출·목표 달성률·채널 추이·병목 히트맵 차트를 이 탭에 연결합니다."
+    },
+    {
+      "id": "sns",
+      "label": "SNS 마케팅",
+      "shortLabel": "SNS",
+      "source": "캘린더·성과",
+      "icon": "calendar",
+      "connected": false,
+      "description": "콘텐츠 발행 캘린더와 채널별 광고 성과 보드를 이 탭에 연결합니다."
+    }
+  ],
+  "kpis": [
+    {
+      "id": "sales",
+      "label": "전사 매출 (예정)",
+      "value": "연결 대기",
+      "note": "데이터 분석 모듈 연동 전",
+      "targetTab": "analytics"
+    },
+    {
+      "id": "mail",
+      "label": "미답장 메일 (예정)",
+      "value": "연결 대기",
+      "note": "메일 모듈 연동 전",
+      "targetTab": "mail"
+    },
+    {
+      "id": "meetings",
+      "label": "미결 회의 안건 (예정)",
+      "value": "연결 대기",
+      "note": "회의록 위키 모듈 연동 전",
+      "targetTab": "meetings"
+    },
+    {
+      "id": "content",
+      "label": "콘텐츠 · SNS (예정)",
+      "value": "연결 대기",
+      "note": "스튜디오·SNS 모듈 연동 전",
+      "targetTab": "image"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "layout",
+      "title": "왼쪽 4그룹 사이드바 및 하단 새로고침 카드 구성",
+      "meta": "홈 · 소통·기록 · 콘텐츠 제작 · 성과·마케팅",
+      "done": true
+    },
+    {
+      "id": "tokens",
+      "title": "무채색 디자인 토큰 및 로컬 IBM Plex Sans KR 적용",
+      "meta": "#F7F7F7 사이드바 · #FFFFFF 12px 고리 카드",
+      "done": true
+    },
+    {
+      "id": "modules",
+      "title": "업무 모듈 빈 자리 6개 확보",
+      "meta": "메일 · 회의록 · 이미지 · 모션 · 분석 · SNS",
+      "done": true
+    },
+    {
+      "id": "next",
+      "title": "다음 단계: 메일·회의록·스튜디오·성과 모듈 순차 연결",
+      "meta": "실제 데이터 또는 샘플 JSON으로 교체",
+      "done": false
+    }
+  ]
+}

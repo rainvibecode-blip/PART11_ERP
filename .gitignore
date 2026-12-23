@@ -1,0 +1,11 @@
+# 비밀값 및 환경 변수
+.env
+.env.*
+token.json
+credentials.json
+
+# Python / Node / macOS 생성물
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
