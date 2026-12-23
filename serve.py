@@ -62,12 +62,14 @@ class StarterHandler(SimpleHTTPRequestHandler):
 def main() -> None:
     parser = argparse.ArgumentParser(description="업무 통합 ERP 스타터 셸 로컬 서버")
     parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=18110)
+    parser.add_argument("--port", type=int, default=0)
     args = parser.parse_args()
 
     handler = partial(StarterHandler, directory=str(ROOT))
     server = ThreadingHTTPServer((args.host, args.port), handler)
-    print(f"ERP starter shell running at http://{args.host}:{args.port}")
+    actual_port = server.server_address[1]
+    display_host = "localhost" if args.host in {"127.0.0.1", "localhost"} else args.host
+    print(f"ERP starter shell running at http://{display_host}:{actual_port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

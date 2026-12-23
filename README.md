@@ -4,6 +4,14 @@
 왼쪽 4그룹 사이드바, 6개 빈 모듈 탭, 통합 검색 모달(`⌘K`), 하단 전체 새로고침 카드가 포함되어 있습니다.  
 실제 메일·회의록·이미지·모션·분석·SNS 데이터는 포함하지 않습니다.
 
+## 미리보기 화면
+
+![홈 대기 화면](./docs/preview/01-home.png)
+
+| 빈 모듈 탭 화면 | 통합 검색 모달 |
+|---|---|
+| ![빈 모듈 탭 화면](./docs/preview/02-empty-tab.png) | ![통합 검색 모달](./docs/preview/03-search-modal.png) |
+
 ## 1. 빠른 실행
 
 ```bash
@@ -12,8 +20,8 @@ cd PART11_ERP
 python3 serve.py
 ```
 
-브라우저에서 `http://127.0.0.1:18110`을 엽니다.  
-포트를 바꾸려면 `python3 serve.py --port 18200`처럼 실행합니다.
+실행하면 터미널에 빈 포트가 자동 배정된 `localhost` 주소가 출력됩니다.  
+출력된 주소를 브라우저에서 엽니다.
 
 ## 2. 폴더 구성
 
@@ -25,6 +33,7 @@ python3 serve.py
 | `config.json` | 회사명·담당자·사이드바 그룹·모듈 6개·체크리스트 설정 |
 | `app.js` | 홈 대기 화면, 빈 모듈 탭 6개, `⌘K` 검색 모달, 새로고침 동작 |
 | `serve.py` | Python 표준 라이브러리 로컬 서버 (`/api/health`, `/api/config`, `/api/refresh`) |
+| `docs/preview/` | README 미리보기 화면 이미지 3종 |
 
 ## 3. 내 회사에 맞게 바꾸기
 

@@ -227,7 +227,7 @@
       .map((item) => {
         const done = Boolean(state.checked[item.id]);
         return `
-          <div class="todo-item${done ? " is-done" : ""}">
+          <div class="todo-item">
             <button type="button" class="todo-chk${done ? " is-checked" : ""}" data-toggle-check="${esc(item.id)}" aria-label="${esc(item.title)} 완료 표시">
               ${done ? icon("check") : ""}
             </button>
